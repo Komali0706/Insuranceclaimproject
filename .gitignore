@@ -1,0 +1,11 @@
+
+.metadata/
+.settings/
+.project
+.classpath
+bin/
+build/
+target/
+.idea/
+.vscode/
+*.log

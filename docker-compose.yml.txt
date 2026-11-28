@@ -1,0 +1,85 @@
+
+services:
+
+  eureka-server:
+    build:
+      context: ./eureka-project
+      dockerfile: Dockerfile
+    container_name: eureka-server
+    restart: unless-stopped
+    ports:
+      - "8761:8761"
+    networks:
+      - soa-network
+
+  api-gateway:
+    build:
+      context: ./api-gateway-1
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    restart: unless-stopped
+    depends_on:
+      - eureka-server
+    networks:
+      - soa-network
+
+  user-service:
+    build:
+      context: ./UserService
+      dockerfile: Dockerfile
+    container_name: user-service
+    restart: unless-stopped
+    depends_on:
+      - eureka-server
+    networks:
+      - soa-network
+
+  customer-service:
+    build:
+      context: ./customer-service-1
+      dockerfile: Dockerfile
+    container_name: customer-service
+    restart: unless-stopped
+    depends_on:
+      - eureka-server
+    networks:
+      - soa-network
+
+  claim-service:
+    build:
+      context: ./claim-service-1
+      dockerfile: Dockerfile
+    container_name: claim-service
+    restart: unless-stopped
+    depends_on:
+      - eureka-server
+    networks:
+      - soa-network
+
+  policy-service:
+    build:
+      context: ./policy-service
+      dockerfile: Dockerfile
+    container_name: policy-service
+    restart: unless-stopped
+    depends_on:
+      - eureka-server
+    networks:
+      - soa-network
+
+  settlement-service:
+    build:
+      context: ./settlement-service
+      dockerfile: Dockerfile
+    container_name: settlement-service
+    restart: unless-stopped
+    depends_on:
+      - eureka-server
+    ports:
+      - "8084:8084"
+    networks:
+      - soa-network
+
+networks:
+  soa-network:
+    driver: bridge
